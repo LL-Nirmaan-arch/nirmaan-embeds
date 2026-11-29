@@ -23,8 +23,16 @@ navy #123B78, navy-dark #0D2A57, green #4AA54E, green-dark #357A39, green-light 
 - Only one editor tab at a time (two editors overwrite each other).
 - After a CMS read, strip HTML from rich-text fields before showing them in embeds.
 
-## Open items
-- Item page: reduce white space between sections; donate band to canvas style (green #357A39, radius 24, ink-coloured gold button, "Help a community keep its language"); eyebrow/breadcrumb/gallery eyebrow styling; tablet + mobile check; test hide-when-empty on a community with blank fields. (Hero overlay: owner fixes manually.)
-- /communities: mobile check. Optional: replace the menu dropdown with one "All Communities" entry.
-- footer / impact / services embeds: check any links navigate (need the postMessage pattern + page script if they have links).
-- Data: verify the 3 Jharkhand drafts' `state`; Shekhawati map missing; Ravula hero photo oddity; Privacy/Terms pages are generic.
+## Canvas styling of the item page (global CSS + classes)
+- Wix rewrites every `#id`, `.class` and `[id=...]` selector in styles/global.css (adds a `wixui-` prefix), so DOM ids like `#comp-xxxx` never match. Only CUSTOM CLASSES work: add them in the editor (Code panel > CSS Classes tab) or in Velo with `$w('#textNN').customClassList.add('nrm-...')` (see velo/item-page.js `CANVAS_CLASSES`).
+- The block "NIRMAAN CANVAS" at the end of styles/global.css styles the `nrm-*` classes (fonts, sizes, colours, radii; `!important` needed). `@import` for fonts is stripped: use fonts added in the Wix font picker and reference their Wix family stack (Plus Jakarta Sans = `wfont_53db76_458b1740a97e4bac82925cf48c374467, wf_458b1740a97e4bac82925cf48, orig_plus_jakarta_sans_bold`; Inter = `inter`). Plus Jakarta Sans only exists as Bold in Wix. The font only loads on a page where some element uses it natively (hero title #text45 is set to it).
+- Native classes set so far: `nrm-hero-title` (#text45), `nrm-h2` (#text47), `nrm-sub` (#text49), `nrm-value` (#text53). Everything else is tagged by Velo at runtime.
+- Item page element ids: text45 hero title, text47 name, text49 region subtitle, text50 pull quote (box58), text46 lead paragraph, text48 long write-up, text57 "At a glance", labels text54/55/56, values text51/52/53, button2 Visit website, button1 Next, button3 Previous, gallery1.
+- Hero: section17 height follows its overlay container box54 (set box54 H, then its Y back to 0; the section itself is locked). Hero is 460 tall. text58 is the breadcrumb and text59 the eyebrow (both duplicated from the hero title, set to Paragraph style, filled by Velo in `apply()`; Velo removes the inherited `nrm-hero-title` class from them).
+- The donate band on the item page is the Home CTA section copied from Home (ctrl+c on the section, ctrl+v on the item page); it is the same embed as embeds/home-cta.html. Do not rebuild it natively. Its links reach the parent through the `HtmlComponent` onMessage handler in velo/item-page.js (same as Home).
+- Copying between pages works for whole sections; deleting an element is safe only after the breadcrumb shows the right id (double-click enters text edit, Escape leaves it).
+- Editor automation gotchas: never type a class name unless the breadcrumb shows the right element (a stray `nrm-value` landed on the Page and had to be removed); the first click on a Layers row after opening the panel is ignored; the code-panel expand icon is at the right of the bottom bar (not "Code in Wix IDE", which opens a new tab).
+
+## Status and open items
+- Current state and customer change requests: ../../PROJECT_STATUS.md
+- Task list: ../../OPEN_ITEMS.md
